@@ -2,19 +2,43 @@
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
-    <f:asset.script
-        async="{true}"
-        identifier="125235234"
-        priority="true"
-        src="https://www.googletagmanager.com/gtag/js?id={services.0.serviceId}"
-    >
-    </f:asset.script>
-    <f:asset.script identifier="65243265" priority="true">
-        window.dataLayer = window.dataLayer || []; function gtag(){
-        dataLayer.push(arguments); } gtag('js', new Date()); gtag('set',
-        'developer_id.dZGMxMT', true);
-        <f:for each="{services}" as="service">
-            gtag('config', '{service.serviceId}');
-        </f:for>
-    </f:asset.script>
+    <f:if condition="{services}">
+        <f:asset.script
+            async="{true}"
+            identifier="125235234"
+            priority="true"
+            src="https://www.googletagmanager.com/gtag/js?id={services.0.serviceId -> f:format.urlencode()}"
+        >
+        </f:asset.script>
+        <f:asset.script
+            identifier="65243265"
+            priority="true"
+            data="{service-ids: serviceIdsJson}"
+        >
+            (function () {
+                var scriptEl = document.currentScript || document.querySelector('script[data-service-ids]');
+                if (!scriptEl) {
+                    return;
+                }
+                var serviceIds = [];
+                try {
+                    serviceIds = JSON.parse(scriptEl.getAttribute('data-service-ids') || '[]');
+                } catch (e) {
+                    return;
+                }
+                window.dataLayer = window.dataLayer || [];
+                function gtag() {
+                    dataLayer.push(arguments);
+                }
+                window.gtag = window.gtag || gtag;
+                gtag('js', new Date());
+                gtag('set', 'developer_id.dZGMxMT', true);
+                serviceIds.forEach(function (serviceId) {
+                    if (typeof serviceId === 'string' && /^(G-[A-Za-z0-9]+|UA-\d+-\d+|AW-\d+|DC-\d+)$/.test(serviceId)) {
+                        gtag('config', serviceId);
+                    }
+                });
+            })();
+        </f:asset.script>
+    </f:if>
 </html>

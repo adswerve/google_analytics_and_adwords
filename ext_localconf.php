@@ -14,5 +14,9 @@ call_user_func(
                 \Adswerve\GoogleAnalyticsAndAdwords\Controller\GoogleAnalyticsAndAdwordsController::class => '',
             ]
         );
+
+        $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['tce']['formevals'][
+            \Adswerve\GoogleAnalyticsAndAdwords\Evaluation\ServiceIdEvaluation::class
+        ] = '';
     }
 );
