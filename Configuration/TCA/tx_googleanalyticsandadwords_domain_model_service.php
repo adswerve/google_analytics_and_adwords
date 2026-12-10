@@ -9,12 +9,15 @@ return [
         'service_id' => [
             'label' => 'LLL:EXT:google_analytics_and_adwords/Resources/Private/Language/locallang_db.xlf:tx_googleanalyticsandadwords_domain_model_service.service_id',
             'description' => 'Google Analytics 4 (G-XXXXXXXXX)
-            Universal Analytics (UA-XXXXXXXXX)
-            Google Ads (AW-XXXXXXXXX)',
+            Universal Analytics (UA-XXXXXXXX-X)
+            Google Ads (AW-XXXXXXXXX)
+            Floodlight / Campaign Manager (DC-XXXXXXXXX)',
             'config' => [
                 'type' => 'input',
                 'size' => '20',
-                'eval' => 'trim',
+                'max' => 64,
+                'eval' => 'trim,required,alphanum_x,' . \Adswerve\GoogleAnalyticsAndAdwords\Evaluation\ServiceIdEvaluation::class,
+                'placeholder' => 'G-XXXXXXXXXX',
             ],
         ],
     ],
